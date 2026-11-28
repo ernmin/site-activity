@@ -1,11 +1,16 @@
 document.querySelector('#keyForm').addEventListener('submit', (event) => {
     event.preventDefault();
-    get_activity();
+    get_activity(event.submitter.value);
     // submitID();
 })
 
-async function get_activity() {
-    await submitID();
+async function get_activity(action) {
+    if (action == 'search') {
+        await submitID();
+    }
+    else if (action == 'media'){
+        document.getElementById('displayResult').textContent = 'Insert Media'
+    }
     // hyper_link();
 }
 
