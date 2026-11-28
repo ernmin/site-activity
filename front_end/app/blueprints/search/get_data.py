@@ -14,6 +14,7 @@ def get_data(site_data, route):
             print(data_response)
             df = pd.DataFrame(response.json())
             print(route)
+            # html_table = df.to_html(index=False)
             if route == 'searchkey':
                 html_table = df.T.to_html(header=False)
             else:

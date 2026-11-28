@@ -1,7 +1,7 @@
 @media screen and (max-width: 768px) {
 
 table {
-  width: 30%;
+  width: 80%;
   border-collapse: separate;
   border-spacing: 0;
   font-family: sans-serif;
@@ -22,8 +22,11 @@ th, td {
   overflow-x: auto;
 }
 
-#displayResult table {
-  width: 80%;
-  min-width: 0;
-}
+/* #displayResult table {
+  width: 100%;
+  table-layout: fixed;
+} */
+
+
+
 }

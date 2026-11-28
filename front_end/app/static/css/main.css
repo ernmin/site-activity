@@ -88,16 +88,12 @@ button:disabled {
 
 
 table {
-  width: 55%;
-  border-collapse: separate;
   border-spacing: 0;
   font-family: sans-serif;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle depth */
   overflow: hidden; /* Clips contents to the border radius */
   border: 1px solid #ffffff; /* Optional: border around the table */
   border-radius: 12px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 /* Dark blue header */
