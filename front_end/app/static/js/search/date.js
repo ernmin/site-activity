@@ -27,6 +27,7 @@ function submitDates() {
         console.log(data)
         document.getElementById('displayResult').innerHTML = data.result;
         changeDates();
+        idToLink();
     })
     .catch(error => {
         console.error('Error:', error);
@@ -54,6 +55,20 @@ function changeDates() {
       document.getElementById('displayResult').innerHTML = 'No Site Activities'
 
     }
+}
+
+function idToLink(){
+    const firstColumnCells = document.querySelectorAll('table tbody tr td:first-child');
+    firstColumnCells.forEach(cell => {
+        const text = cell.textContent.trim();
+        // Wrap the existing text inside an anchor tag
+        const link = document.createElement('a');
+        link.href = `/key?id=${encodeURIComponent(text)}`;
+        link.style.color = 'inherit';
+        link.textContent = text;
+
+        cell.replaceChildren(link);
+    });
 }
 
 /*learn error handling here*/

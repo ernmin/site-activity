@@ -1,3 +1,14 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const id = new URLSearchParams(window.location.search).get('id');
+    if (!id) {
+        console.log('No ID')
+        return;
+    }
+
+    submitID(id);
+    document.querySelector('#siteID').value = id
+});
+
 document.querySelector('#keyForm').addEventListener('submit', (event) => {
     event.preventDefault();
     get_activity(event.submitter.value);
@@ -6,7 +17,8 @@ document.querySelector('#keyForm').addEventListener('submit', (event) => {
 
 async function get_activity(action) {
     if (action == 'search') {
-        await submitID();
+        const siteID = document.querySelector('#siteID').value;
+        await submitID(siteID);
     }
     else if (action == 'media'){
         document.getElementById('displayResult').textContent = 'Insert Media'
@@ -15,8 +27,8 @@ async function get_activity(action) {
 }
 
 
-function submitID() {
-    const siteID = document.querySelector('#siteID').value;
+function submitID(siteID) {
+    // const siteID = document.querySelector('#siteID').value;
     // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
     return fetch('/searchkey', {
         method: 'POST',
