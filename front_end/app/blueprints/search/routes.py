@@ -2,6 +2,7 @@
 from flask import render_template, request, jsonify
 from app.blueprints.search import search_bp
 from app.blueprints.search.get_data import get_data
+from app.blueprints.search.get_media import get_media
 
 @search_bp.route('/date')
 def date():
@@ -28,3 +29,11 @@ def searchkey():
     siteID = site_data.get('siteID', '')
     table = get_data(site_data, 'searchkey')
     return table
+
+
+# @search_bp.route('/searchmedia', methods=['POST'])
+# def searchmedia():
+#     site_data = request.get_json()
+#     siteID = site_data.get('siteID', '')
+#     table = get_media(site_data, 'searchkey')
+#     return table
