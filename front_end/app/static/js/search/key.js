@@ -21,7 +21,9 @@ async function get_activity(action) {
         await submitID(siteID);
     }
     else if (action == 'media'){
-        document.getElementById('displayResult').textContent = 'Insert Media'
+        const siteID = document.querySelector('#siteID').value;
+        await submitIDMedia(siteID);
+        // document.getElementById('displayResult').textContent = 'Insert Media'
     }
     // hyper_link();
 }
@@ -64,6 +66,30 @@ function changeDates() {
         console.warn(`Row "${targetHeader}" not found.`);
         document.getElementById('displayResult').innerHTML = 'No Site Activities';
     }
+}
+
+
+function submitIDMedia(siteID) {
+    // const siteID = document.querySelector('#siteID').value;
+    // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
+    return fetch('/searchmedia', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            siteID: siteID
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data)
+        document.getElementById('displayResult').innerHTML = data.result;
+        // Should be a table of links
+        // document.getElementById('displayResult').textContent = data.test;
+        
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
 }
 
 /*learn error handling here*/

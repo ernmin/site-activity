@@ -31,9 +31,11 @@ def searchkey():
     return table
 
 
-# @search_bp.route('/searchmedia', methods=['POST'])
-# def searchmedia():
-#     site_data = request.get_json()
-#     siteID = site_data.get('siteID', '')
-#     table = get_media(site_data, 'searchkey')
-#     return table
+@search_bp.route('/searchmedia', methods=['POST'])
+def searchmedia():
+    site_data = request.get_json()
+    siteID = site_data.get('siteID', '')
+    table = get_media(site_data, 'searchmedia')
+    # Maybe use get_data since the data returned is a table of links only
+    return table
+    # return {'test': 'testing'}
