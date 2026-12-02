@@ -83,6 +83,9 @@ function submitIDMedia(siteID) {
     .then(data => {
         console.log(data)
         document.getElementById('displayResult').innerHTML = data.result;
+        linkTag();
+        noMedia();
+
         // Should be a table of links
         // document.getElementById('displayResult').textContent = data.test;
         
@@ -90,6 +93,64 @@ function submitIDMedia(siteID) {
     .catch(error => {
         console.error('Error:', error);
     });
+}
+
+function linkTag() {
+    const rows = document.querySelectorAll('table tbody tr')
+
+    rows.forEach(row => {
+    // Select the second cell (index 1, as JavaScript is 0-indexed)
+    const secondCell = row.cells[1];
+    secondCell.classList.add('second-cell')
+    
+        if (secondCell) {
+            // Get the plain text URL from the cell
+            const url = secondCell.textContent.trim();
+            
+            new_url = change_link(url);
+            // new_url = 'testing';
+            secondCell.innerHTML  = `<a href="${url}" target="_blank">${url}</a>`;
+            
+            // if (new_url != url) {
+            //     // Rewrite innerHTML as a hyperlink
+            //     secondCell.innerHTML = `<img src="${new_url}">`;
+            // }
+            // else {
+            //     secondCell.innerHTML  = `<a href="${url}" target="_blank">${url}</a>`;
+            // }
+        }
+        // const links = document.querySelectorAll('a');
+
+        // links.forEach((a_tag, index) => {
+        //     a_tag.textContent = `Photo ${index + 1}`;
+        // });
+    });
+}
+
+function change_link(url) {
+    const match = url.match(/(?:\/d\/|id=)([\w-]+)/);
+    if (match && match[1]) {
+        const fileID = match[1];
+        // return `https://drive.google.com/thumbnail?id=${fileID}&sz=w250`
+        return `https://lh3.googleusercontent.com/d/${fileID}`
+    }
+    return url
+}
+
+function noMedia() {
+    const table = document.querySelector('.dataframe');
+    const targetHeader = 'media';
+    const hasMediaColumn = table && Array.from(table.querySelectorAll('thead th')).some(
+        (header) => header.textContent.trim().toLowerCase() === targetHeader
+    );
+    if (hasMediaColumn) {
+        return;
+    }
+    else {
+        console.warn(`Column "${targetHeader}" not found.`);
+        document.getElementById('displayResult').innerHTML = 'No Media';
+    }
+
 }
 
 /*learn error handling here*/
