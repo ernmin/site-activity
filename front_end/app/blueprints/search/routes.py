@@ -12,6 +12,10 @@ def date():
 def key():
     return render_template('search/key.html')
 
+@search_bp.route('/test')
+def test():
+    return render_template('search/test.html')
+
 @search_bp.route('/searchdate', methods=['POST'])
 def searchdate():
     site_data = request.get_json()

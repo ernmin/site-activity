@@ -1,0 +1,48 @@
+/* #siteID {
+    width: 260px;
+    max-width: 100%;
+    padding: 14px 16px;
+    background: #161b22;
+    border-color: #484f58;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#siteID:focus {
+    border-color: #58a6ff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+} */
+#displayResult {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 16px;
+  box-sizing: border-box;
+  overflow-x: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+#displayResult table tr > :first-child {
+  width: 25%;
+}
+
+#displayResult table tr > :nth-child(2) {
+  width: 75%;
+}
+
+table {
+  width: 30%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: sans-serif;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle depth */
+  overflow: hidden; /* Clips contents to the border radius */
+  border: 1px solid #ffffff; /* Optional: border around the table */
+  border-radius: 12px;
+}
+
+
