@@ -73,6 +73,8 @@ def get_entries_key():
     response_headers = {"ngrok-skip-browser-warning": "true"}
     primary_key = request.args.get('siteID')
     print(f"Heroku sent me this variable: {primary_key}")
+    if primary_key == "":
+        return [{'result': 'Enter a valid SiteID'}]
     print(all_df.keys())
     # site_activity = search_site_activity(primary_key)
     # site_activity = search_personnel(primary_key)
@@ -86,6 +88,8 @@ def get_media():
     response_headers = {"ngrok-skip-browser-warning": "true"}
     primary_key = request.args.get('siteID')
     print(f"Heroku sent me this variable: {primary_key}")
+    if primary_key == "":
+        return [{'result': 'Enter a valid SiteID for media'}]
     print(all_df.keys())
     # site_activity = search_site_activity(primary_key)
     # site_activity = search_personnel(primary_key)
