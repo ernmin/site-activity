@@ -62,9 +62,10 @@ function changeDates() {
             const cell = dateRow.cells[i];
             cell.textContent = cell.textContent.trim().split('T')[0];
         }
-    } else {
+    } 
+    else {
         console.warn(`Row "${targetHeader}" not found.`);
-        document.getElementById('displayResult').innerHTML = 'No Site Activities';
+        document.getElementById('displayResult').innerHTML = 'No Site Activities or Invalid SiteID';
     }
 }
 
@@ -82,9 +83,10 @@ function submitIDMedia(siteID) {
     .then(response => response.json())
     .then(data => {
         console.log(data)
+        
         document.getElementById('displayResult').innerHTML = data.result;
-        linkTag();
         noMedia();
+        linkTag();
 
         // Should be a table of links
         // document.getElementById('displayResult').textContent = data.test;
@@ -148,7 +150,7 @@ function noMedia() {
     }
     else {
         console.warn(`Column "${targetHeader}" not found.`);
-        document.getElementById('displayResult').innerHTML = 'No Media';
+        document.getElementById('displayResult').innerHTML = 'No Media or Invalid SiteID';
     }
 
 }
