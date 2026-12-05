@@ -1,13 +1,13 @@
-// document.addEventListener('DOMContentLoaded', () => {
-//     const id = new URLSearchParams(window.location.search).get('id');
-//     if (!id) {
-//         console.log('No ID')
-//         return;
-//     }
+document.addEventListener('DOMContentLoaded', () => {
+    const id = new URLSearchParams(window.location.search).get('id');
+    if (!id) {
+        console.log('No ID')
+        return;
+    }
 
-//     submitID(id);
-//     document.querySelector('#siteID').value = id
-// });
+    submitID(id);
+    document.querySelector('#testID').value = id
+});
 
 document.querySelector('#testForm').addEventListener('submit', (event) => {
     event.preventDefault();
@@ -92,6 +92,7 @@ function testOverview() {
         console.log(data)
         
         document.getElementById('displayResult').innerHTML = data.result;
+        testIDToLink();
         // noMedia();
         // linkTag();
 
@@ -136,31 +137,6 @@ function linkTag() {
     });
 }
 
-function change_link(url) {
-    const match = url.match(/(?:\/d\/|id=)([\w-]+)/);
-    if (match && match[1]) {
-        const fileID = match[1];
-        // return `https://drive.google.com/thumbnail?id=${fileID}&sz=w250`
-        return `https://lh3.googleusercontent.com/d/${fileID}`
-    }
-    return url
-}
-
-function noMedia() {
-    const table = document.querySelector('.dataframe');
-    const targetHeader = 'media';
-    const hasMediaColumn = table && Array.from(table.querySelectorAll('thead th')).some(
-        (header) => header.textContent.trim().toLowerCase() === targetHeader
-    );
-    if (hasMediaColumn) {
-        return;
-    }
-    else {
-        console.warn(`Column "${targetHeader}" not found.`);
-        document.getElementById('displayResult').innerHTML = 'No Media or Invalid SiteID';
-    }
-
-}
 
 /*learn error handling here*/
 
@@ -179,4 +155,17 @@ function idToLink(){
     });
 }
 
+function testIDToLink(){
+    const firstColumnCells = document.querySelectorAll('table tbody tr td:first-child');
+    firstColumnCells.forEach(cell => {
+        const text = cell.textContent.trim();
+        // Wrap the existing text inside an anchor tag
+        const link = document.createElement('a');
+        link.href = `/test?id=${encodeURIComponent(text)}`;
+        link.style.color = 'inherit';
+        link.textContent = text;
+
+        cell.replaceChildren(link);
+    });
+}
 
