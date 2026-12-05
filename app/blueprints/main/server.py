@@ -10,6 +10,7 @@ from app.blueprints.main import main_bp
 from app.blueprints.search_modules.date import search_date
 from app.blueprints.search_modules.site_activity import *
 from app.blueprints.search_modules.media import *
+from app.blueprints.search_modules.test import *
 
 from app.load_json import all_df
 
@@ -94,5 +95,21 @@ def get_media():
     # site_activity = search_site_activity(primary_key)
     # site_activity = search_personnel(primary_key)
     site_activity = search_media(primary_key)
+    print(site_activity)
+    return site_activity
+
+
+@main_bp.route('/searchtest', methods=['GET'])
+# @limiter.limit("1 per second")
+def get_test():
+    response_headers = {"ngrok-skip-browser-warning": "true"}
+    testID = request.args.get('testID')
+    print(f"Heroku sent me this variable: {testID}")
+    if testID == "":
+        return [{'result': 'Enter a valid testID'}]
+    print(all_df.keys())
+    # site_activity = search_site_activity(primary_key)
+    # site_activity = search_personnel(primary_key)
+    site_activity = search_test(testID)
     print(site_activity)
     return site_activity

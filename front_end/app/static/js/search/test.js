@@ -44,7 +44,7 @@ function submitID(testID) {
     .then(data => {
         console.log(data)
         document.getElementById('displayResult').innerHTML = data.result;
-        // changeDates();
+        changeDates();
     })
     .catch(error => {
         console.error('Error:', error);
@@ -54,19 +54,24 @@ function submitID(testID) {
 function changeDates() {
     const table = document.querySelector('.dataframe');
     const targetHeader = "Date";
-    const dateRow = table && Array.from(table.rows).find(
-        (row) => row.cells[0] && row.cells[0].textContent.trim() === targetHeader
+    const headers = Array.from(table.rows[0].cells);
+
+    const colIndex = headers.findIndex(
+        (th) => th.textContent.trim() === targetHeader
     );
 
-    if (dateRow) {
-        for (let i = 1; i < dateRow.cells.length; i++) {
-            const cell = dateRow.cells[i];
-            cell.textContent = cell.textContent.trim().split('T')[0];
+    if (colIndex !== -1) {
+        for (let i = 1; i < table.rows.length; i++) {
+            const cell = table.rows[i].cells[colIndex];
+            if (cell) {
+                const dateOnly = cell.textContent.split('T');
+                cell.textContent = dateOnly[0];
+            }
         }
-    } 
-    else {
-        console.warn(`Row "${targetHeader}" not found.`);
-        document.getElementById('displayResult').innerHTML = 'No Site Activities or Invalid SiteID';
+    } else {
+      console.warn(`Header "${targetHeader}" not found.`);
+      document.getElementById('displayResult').innerHTML = 'No Site Activities'
+
     }
 }
 
