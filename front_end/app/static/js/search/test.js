@@ -1,0 +1,163 @@
+// document.addEventListener('DOMContentLoaded', () => {
+//     const id = new URLSearchParams(window.location.search).get('id');
+//     if (!id) {
+//         console.log('No ID')
+//         return;
+//     }
+
+//     submitID(id);
+//     document.querySelector('#siteID').value = id
+// });
+
+document.querySelector('#testForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    get_activity(event.submitter.value);
+    // submitID();
+})
+
+async function get_activity(action) {
+    if (action == 'search') {
+        const testID = document.querySelector('#testID').value;
+        await submitID(testID);
+        // document.getElementById('displayResult').textContent = 'Some test cases'
+    }
+    else if (action == 'all'){
+        const testID = document.querySelector('#testID').value;
+        // await submitIDMedia(siteID);
+        // document.getElementById('displayResult').textContent = 'All test cases'
+    }
+    // hyper_link();
+}
+
+
+function submitID(testID) {
+    // const siteID = document.querySelector('#siteID').value;
+    // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
+    return fetch('/searchtest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            testID: testID
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data)
+        document.getElementById('displayResult').innerHTML = data.result;
+        // changeDates();
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
+
+function changeDates() {
+    const table = document.querySelector('.dataframe');
+    const targetHeader = "Date";
+    const dateRow = table && Array.from(table.rows).find(
+        (row) => row.cells[0] && row.cells[0].textContent.trim() === targetHeader
+    );
+
+    if (dateRow) {
+        for (let i = 1; i < dateRow.cells.length; i++) {
+            const cell = dateRow.cells[i];
+            cell.textContent = cell.textContent.trim().split('T')[0];
+        }
+    } 
+    else {
+        console.warn(`Row "${targetHeader}" not found.`);
+        document.getElementById('displayResult').innerHTML = 'No Site Activities or Invalid SiteID';
+    }
+}
+
+
+function submitIDMedia(siteID) {
+    // const siteID = document.querySelector('#siteID').value;
+    // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
+    return fetch('/searchmedia', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            siteID: siteID
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data)
+        
+        document.getElementById('displayResult').innerHTML = data.result;
+        noMedia();
+        linkTag();
+
+        // Should be a table of links
+        // document.getElementById('displayResult').textContent = data.test;
+        
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
+
+function linkTag() {
+    const rows = document.querySelectorAll('table tbody tr')
+
+    rows.forEach(row => {
+    // Select the second cell (index 1, as JavaScript is 0-indexed)
+    const secondCell = row.cells[1];
+    secondCell.classList.add('second-cell')
+    
+        if (secondCell) {
+            // Get the plain text URL from the cell
+            const url = secondCell.textContent.trim();
+            
+            new_url = change_link(url);
+            // new_url = 'testing';
+            secondCell.innerHTML  = `<a href="${url}" target="_blank">${url}</a>`;
+            
+            // if (new_url != url) {
+            //     // Rewrite innerHTML as a hyperlink
+            //     secondCell.innerHTML = `<img src="${new_url}">`;
+            // }
+            // else {
+            //     secondCell.innerHTML  = `<a href="${url}" target="_blank">${url}</a>`;
+            // }
+        }
+        // const links = document.querySelectorAll('a');
+
+        // links.forEach((a_tag, index) => {
+        //     a_tag.textContent = `Photo ${index + 1}`;
+        // });
+    });
+}
+
+function change_link(url) {
+    const match = url.match(/(?:\/d\/|id=)([\w-]+)/);
+    if (match && match[1]) {
+        const fileID = match[1];
+        // return `https://drive.google.com/thumbnail?id=${fileID}&sz=w250`
+        return `https://lh3.googleusercontent.com/d/${fileID}`
+    }
+    return url
+}
+
+function noMedia() {
+    const table = document.querySelector('.dataframe');
+    const targetHeader = 'media';
+    const hasMediaColumn = table && Array.from(table.querySelectorAll('thead th')).some(
+        (header) => header.textContent.trim().toLowerCase() === targetHeader
+    );
+    if (hasMediaColumn) {
+        return;
+    }
+    else {
+        console.warn(`Column "${targetHeader}" not found.`);
+        document.getElementById('displayResult').innerHTML = 'No Media or Invalid SiteID';
+    }
+
+}
+
+/*learn error handling here*/
+
+
+
+
