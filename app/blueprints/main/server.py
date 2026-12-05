@@ -8,9 +8,11 @@ from app.blueprints.main.user_table import transform_and_process_row
 import pandas as pd
 from app.blueprints.main import main_bp
 from app.blueprints.search_modules.date import search_date
-from app.blueprints.search_modules.site_activity import *
-from app.blueprints.search_modules.media import *
-from app.blueprints.search_modules.test import *
+from app.blueprints.search_modules.site_activity import search_raw
+from app.blueprints.search_modules.media import search_media
+from app.blueprints.search_modules.test import search_test
+from app.blueprints.search_modules.all_test import search_all_test
+
 
 from app.load_json import all_df
 
@@ -111,5 +113,20 @@ def get_test():
     # site_activity = search_site_activity(primary_key)
     # site_activity = search_personnel(primary_key)
     site_activity = search_test(testID)
+    print(site_activity)
+    return site_activity
+
+@main_bp.route('/searchalltest', methods=['GET'])
+# @limiter.limit("1 per second")
+def get_alltest():
+    response_headers = {"ngrok-skip-browser-warning": "true"}
+    # testID = request.args.get('testID')
+    # print(f"Heroku sent me this variable: {testID}")
+    # if testID == "":
+    #     return [{'result': 'Enter a valid testID'}]
+    # print(all_df.keys())
+    # site_activity = search_site_activity(primary_key)
+    # site_activity = search_personnel(primary_key)
+    site_activity = search_all_test()
     print(site_activity)
     return site_activity

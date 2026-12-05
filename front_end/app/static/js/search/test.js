@@ -22,8 +22,8 @@ async function get_activity(action) {
         // document.getElementById('displayResult').textContent = 'Some test cases'
     }
     else if (action == 'all'){
-        const testID = document.querySelector('#testID').value;
-        // await submitIDMedia(siteID);
+        // const testID = document.querySelector('#testID').value;
+        await testOverview();
         // document.getElementById('displayResult').textContent = 'All test cases'
     }
     // hyper_link();
@@ -45,6 +45,7 @@ function submitID(testID) {
         console.log(data)
         document.getElementById('displayResult').innerHTML = data.result;
         changeDates();
+        idToLink();
     })
     .catch(error => {
         console.error('Error:', error);
@@ -70,20 +71,20 @@ function changeDates() {
         }
     } else {
       console.warn(`Header "${targetHeader}" not found.`);
-      document.getElementById('displayResult').innerHTML = 'No Site Activities'
+      document.getElementById('displayResult').innerHTML = 'No Site Activities or Invalid TestID'
 
     }
 }
 
 
-function submitIDMedia(siteID) {
+function testOverview() {
     // const siteID = document.querySelector('#siteID').value;
     // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
-    return fetch('/searchmedia', {
+    return fetch('/searchalltest', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            siteID: siteID
+            testID: 'all'
         })
     })
     .then(response => response.json())
@@ -91,8 +92,8 @@ function submitIDMedia(siteID) {
         console.log(data)
         
         document.getElementById('displayResult').innerHTML = data.result;
-        noMedia();
-        linkTag();
+        // noMedia();
+        // linkTag();
 
         // Should be a table of links
         // document.getElementById('displayResult').textContent = data.test;
@@ -164,5 +165,18 @@ function noMedia() {
 /*learn error handling here*/
 
 
+function idToLink(){
+    const firstColumnCells = document.querySelectorAll('table tbody tr td:first-child');
+    firstColumnCells.forEach(cell => {
+        const text = cell.textContent.trim();
+        // Wrap the existing text inside an anchor tag
+        const link = document.createElement('a');
+        link.href = `/key?id=${encodeURIComponent(text)}`;
+        link.style.color = 'inherit';
+        link.textContent = text;
+
+        cell.replaceChildren(link);
+    });
+}
 
 

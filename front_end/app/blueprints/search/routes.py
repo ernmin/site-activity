@@ -52,3 +52,11 @@ def searchtest():
     # Maybe use get_data since the data returned is a table of links only
     return table
     # return {'test': 'testing'}
+
+@search_bp.route('/searchalltest', methods=['POST'])
+def searchalltest():
+    site_data = request.get_json()
+    # siteID = site_data.get('testID', '')
+    table = get_data(site_data, 'searchalltest')
+    # Maybe use get_data since the data returned is a table of links only
+    return table
