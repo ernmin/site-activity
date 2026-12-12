@@ -16,7 +16,6 @@ def create_app():
     app.register_blueprint(main_bp)
 
     expected_key = os.environ.get("API_KEY", "")
-    print(expected_key)
     # Optional paths that don't require the key (e.g., health check)
     public_paths = {}
 
@@ -26,7 +25,6 @@ def create_app():
             return None
 
         provided_key = request.headers.get("X-API-Key", "")
-        print(provided_key)
         if not expected_key or not hmac.compare_digest(provided_key, expected_key):
             return jsonify({"error": "Unauthorized"}), 401
 
