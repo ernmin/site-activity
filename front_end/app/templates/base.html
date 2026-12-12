@@ -16,6 +16,12 @@
         {% block description %}
         
         {% endblock %}
+        {% if session.get('authenticated') %}
+        <form class="sign-out-form" method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ session.get('_csrf_token', '') }}">
+            <button type="submit">Sign out</button>
+        </form>
+        {% endif %}
     </header>
     
 

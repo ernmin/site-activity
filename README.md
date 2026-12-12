@@ -16,3 +16,15 @@ ngrok http --url=(insert url here) (insert same port number as flask app)
 
 9. Create a Google Cloud Project and create a service account and a key for that service account.
 If deploying on Render, then add a secret file in environment. If deploying on Railway, store it in a Railway environment variable (GOOGLE_APPLICATION_CREDENTIALS_JSON)
+
+## Railway access control
+
+Set these variables on the frontend Railway service:
+
+- `ACCESS_KEY`: shared key users enter on the sign-in page.
+- `SESSION_SECRET`: a long, random secret used to sign login sessions.
+- `BACKEND_URL`: URL of the backend service (NGROK URL), including its base path if needed.
+- `BACKEND_API_KEY`: secret sent by the frontend service to the backend in the `X-API-Key` header.
+- `SESSION_COOKIE_SECURE=true`: require HTTPS for the session cookie.
+
+Set `API_KEY` on the backend service to the same value as the frontend's `BACKEND_API_KEY`. Do not put either key in frontend JavaScript or commit them to the repository. The frontend keeps the user signed in for up to eight hours; the shared access key is not stored in the browser after sign-in.

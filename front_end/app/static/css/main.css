@@ -23,9 +23,22 @@ body {
 }
 
 .main-header {
+    position: relative;
     width: 100%;
     text-align: center;
     padding: 2rem 0; /* Space around the title */
+}
+
+.sign-out-form {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    margin: 0;
+}
+
+.sign-out-form button {
+    width: auto;
+    padding: 0.6rem 1rem;
 }
 
 .main-header h1 {
@@ -146,7 +159,12 @@ a {
   }
 
 .main-header {
-    padding: 0.2rem
+    padding: 3.5rem 0 0.2rem;
+}
+
+.sign-out-form {
+    top: 0.75rem;
+    right: 0.75rem;
 }
 
 .main-header h1 {

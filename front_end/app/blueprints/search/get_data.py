@@ -1,13 +1,21 @@
-from app.config import NGROK_URL
+from app.settings import BACKEND_API_KEY, BACKEND_URL
 from flask import request, jsonify
 import requests
 import pandas as pd
 
 def get_data(site_data, route):
+    if not BACKEND_API_KEY:
+        return jsonify({"error": "Backend API credentials are not configured"}), 503
+
     print(site_data)
-    print(NGROK_URL)
+    print(BACKEND_URL)
     try:
-        response = requests.get(NGROK_URL + route, params=site_data, timeout=5)
+        response = requests.get(
+            BACKEND_URL + route,
+            params=site_data,
+            headers={"X-API-Key": BACKEND_API_KEY},
+            timeout=5,
+        )
         if response.status_code == 200:
             print("Success!")
             data_response = response.json()
@@ -24,6 +32,8 @@ def get_data(site_data, route):
                     # "serverPayload": local_file_data.get('result', 'No match found')
                     "result": html_table
                 })
+        if response.status_code == 401:
+            return jsonify({"error": "Backend authentication failed"}), 502
         elif response.status_code == 429:
             return jsonify({
                                 "status": "success",
