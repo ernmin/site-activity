@@ -26,7 +26,7 @@
   justify-content: center;
 }
 
-#displayResult table tr > :first-child {
+/* #displayResult table tr > :first-child {
   width: 5%;
 }
 
@@ -37,7 +37,7 @@
 
 #displayResult table tr > :nth-child(4) {
   width: 25%;
-}
+} */
 
 table {
   width: 30%;
