@@ -7,7 +7,7 @@ def search_isf(isf):
     site_activity = all_df['site_activity']
     system_baseline = all_df['system_baseline']
     query = """
-    SELECT ISF, status AS Status, system_baseline AS SyBL, ISF.FK AS SiteID, date_of_site_activity AS Date, Title
+    SELECT ISF, status AS Status, system_baseline AS SyBL, ISF.FK AS SiteID, date_of_site_activity AS Date
     FROM ISF
     JOIN site_activity ON ISF.FK = site_activity.PK
     JOIN system_baseline ON ISF.FK = system_baseline.FK
