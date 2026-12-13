@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block head %}
-<!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/search/test.css') }}"> -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/search/isf.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/table/table.css') }}">
 {% endblock %}
 
@@ -12,7 +12,7 @@
 
 <div>Search ISF</div>
 <form id="isfForm" class="form-container">
-        <label for="isf">Enter Test Case ID</label>
+        <label for="isf">Enter ISF</label>
         <input type="text" id="isf" name="isf" placeholder="e.g. ISF001"/>
         <div style="display: flex; gap: 1rem; align-items: center;">
             <button type="submit" name="search" value="search">Search</button>
@@ -27,5 +27,5 @@
 
 {% block scripts %}
     <!-- This puts the script tag into the base.html 'scripts' block -->
-    <!-- <script src="{{ url_for('static', filename='js/search/test.js') }}"></script> -->
+    <script src="{{ url_for('static', filename='js/search/isf.js') }}"></script>
 {% endblock %}

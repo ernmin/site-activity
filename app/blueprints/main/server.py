@@ -12,6 +12,7 @@ from app.blueprints.search_modules.site_activity import search_raw
 from app.blueprints.search_modules.media import search_media
 from app.blueprints.search_modules.test import search_test
 from app.blueprints.search_modules.all_test import search_all_test
+from app.blueprints.search_modules.isf import search_isf
 
 
 from app.load_json import all_df
@@ -128,5 +129,21 @@ def get_alltest():
     # site_activity = search_site_activity(primary_key)
     # site_activity = search_personnel(primary_key)
     site_activity = search_all_test()
+    print(site_activity)
+    return site_activity
+
+
+@main_bp.route('/searchisf', methods=['GET'])
+# @limiter.limit("1 per second")
+def get_isf():
+    response_headers = {"ngrok-skip-browser-warning": "true"}
+    isf = request.args.get('isf')
+    print(f"Heroku sent me this variable: {isf}")
+    if isf == "":
+        return [{'result': 'Enter a valid ISF'}]
+    print(all_df.keys())
+    # site_activity = search_site_activity(primary_key)
+    # site_activity = search_personnel(primary_key)
+    site_activity = search_isf(isf)
     print(site_activity)
     return site_activity
