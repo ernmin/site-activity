@@ -71,7 +71,7 @@ function changeDates() {
         }
     } else {
       console.warn(`Header "${targetHeader}" not found.`);
-      document.getElementById('displayResult').innerHTML = 'No Site Activities or Invalid TestID'
+      document.getElementById('displayResult').innerHTML = 'No Site Activities or Invalid ISF'
 
     }
 }

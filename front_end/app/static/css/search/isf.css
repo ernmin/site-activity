@@ -26,11 +26,11 @@
   justify-content: center;
 }
 
-/* #displayResult table tr > :first-child {
-  width: 5%;
+#displayResult table tr > :first-child {
+  width: 10%;
 }
 
-#displayResult table tr > :nth-child(3) {
+/* #displayResult table tr > :nth-child(3) {
   width: 25%;
 }
 
