@@ -23,7 +23,7 @@ async function get_activity(action) {
     }
     else if (action == 'all'){
         // const testID = document.querySelector('#testID').value;
-        await testOverview();
+        await isfOverview();
         // document.getElementById('displayResult').textContent = 'All test cases'
     }
     // hyper_link();
@@ -77,14 +77,14 @@ function changeDates() {
 }
 
 
-function testOverview() {
+function isfOverview() {
     // const siteID = document.querySelector('#siteID').value;
     // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
-    return fetch('/searchalltest', {
+    return fetch('/searchallisf', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            testID: 'all'
+            isf: 'all'
         })
     })
     .then(response => response.json())
@@ -92,7 +92,9 @@ function testOverview() {
         console.log(data)
         
         document.getElementById('displayResult').innerHTML = data.result;
-        testIDToLink();
+        isfToLink();
+        changeDates();
+        idToLink();
         // noMedia();
         // linkTag();
 
@@ -142,8 +144,8 @@ function linkTag() {
 
 
 function idToLink(){
-    const thirdColumnCells = document.querySelectorAll('table tbody tr td:nth-child(3)');
-    thirdColumnCells.forEach(cell => {
+    const fourthColumnCells = document.querySelectorAll('table tbody tr td:nth-child(4)');
+    fourthColumnCells.forEach(cell => {
         const text = cell.textContent.trim();
         // Wrap the existing text inside an anchor tag
         const link = document.createElement('a');
@@ -155,13 +157,13 @@ function idToLink(){
     });
 }
 
-function testIDToLink(){
+function isfToLink(){
     const firstColumnCells = document.querySelectorAll('table tbody tr td:first-child');
     firstColumnCells.forEach(cell => {
         const text = cell.textContent.trim();
         // Wrap the existing text inside an anchor tag
         const link = document.createElement('a');
-        link.href = `/isf?isf=${encodeURIComponent(text)}`;
+        link.href = `/isf?id=${encodeURIComponent(text)}`;
         link.style.color = 'inherit';
         link.textContent = text;
 

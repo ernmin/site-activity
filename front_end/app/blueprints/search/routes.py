@@ -72,3 +72,11 @@ def searchisf():
     table = get_data(site_data, 'searchisf')
     # Maybe use get_data since the data returned is a table of links only
     return table
+
+@search_bp.route('/searchallisf', methods=['POST'])
+def searchallisf():
+    site_data = request.get_json()
+    # siteID = site_data.get('testID', '')
+    table = get_data(site_data, 'searchallisf')
+    # Maybe use get_data since the data returned is a table of links only
+    return table
