@@ -16,7 +16,7 @@ from app.blueprints.search_modules.isf import search_isf
 from app.blueprints.search_modules.all_isf import search_all_isf
 
 
-from app.load_json import all_df
+from app.load_json import all_df, init_db
 
 # app = Flask(__name__)
 # limiter = Limiter(
@@ -47,6 +47,7 @@ def handle_sheets_update():
     
     transform_and_process_row(row_data, headers, row_index, cell_value)
     # refresh_data_cache()
+    init_db()
 
     return jsonify({"status": "success", "processed_row": row_index}), 200, response_headers
 
