@@ -71,7 +71,8 @@ def add_raw(df, next_pk):
 def add_csv(df, next_pk, column_name, file_name):
     entry = df.to_dict(orient='records')
     column_string = entry[0][column_name]
-    breakpoint()
+    if isinstance(column_string, int):
+        column_string = str(column_string)
     list_new = column_string.split(", ")
     if list_new == ['']:
         return

@@ -8,12 +8,22 @@ all_df = {}
 
 
 def init_db():
+    all_df.clear()
+
     for item in os.listdir(folder_path):
         # Get the full path of the item
         full_path = os.path.join(folder_path, item)
         
         with open(full_path, 'r') as file:
-            new_table = json.load(file)
+            file_contents = file.read()
+
+        if not file_contents.strip():
+            continue
+
+        new_table = json.loads(file_contents)
+        if not new_table:
+            continue
+
         idx = item.index('.')
         all_df[item[:idx]] = pd.DataFrame(new_table)
         all_df[item[:idx]].columns = all_df[item[:idx]].columns.str.replace(" ", "_")
