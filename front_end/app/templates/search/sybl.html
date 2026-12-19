@@ -11,7 +11,7 @@
 {% block content %}
 
 <div>Search System Baseline</div>
-<form id="isfForm" class="form-container">
+<form id="syblForm" class="form-container">
         <label for="isf">Enter SyBL</label>
         <input type="text" id="sybl" name="sybl" placeholder="e.g. 1.1.1"/>
         <div style="display: flex; gap: 1rem; align-items: center;">
@@ -27,5 +27,5 @@
 
 {% block scripts %}
     <!-- This puts the script tag into the base.html 'scripts' block -->
-    <!-- <script src="{{ url_for('static', filename='js/search/isf.js') }}"></script> -->
+    <script src="{{ url_for('static', filename='js/search/sybl.js') }}"></script>
 {% endblock %}
