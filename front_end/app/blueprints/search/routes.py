@@ -91,5 +91,5 @@ def searchsybl():
     # siteID = site_data.get('testID', '')
     table = get_data(site_data, 'searchsybl')
     # Maybe use get_data since the data returned is a table of links only
-    return {'test': 'testing'}
-    # return table
+    # return {'test': 'testing'}
+    return table
