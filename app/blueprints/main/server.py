@@ -15,6 +15,7 @@ from app.blueprints.search_modules.all_test import search_all_test
 from app.blueprints.search_modules.isf import search_isf
 from app.blueprints.search_modules.all_isf import search_all_isf
 from app.blueprints.search_modules.sybl import search_sybl
+from app.blueprints.search_modules.all_sybl import search_all_sybl
 
 
 from app.load_json import all_df, init_db
@@ -181,5 +182,20 @@ def get_sybl():
     # site_activity = search_site_activity(primary_key)
     # site_activity = search_personnel(primary_key)
     site_activity = search_sybl(sybl)
+    print(site_activity)
+    return site_activity
+
+@main_bp.route('/searchallsybl', methods=['GET'])
+# @limiter.limit("1 per second")
+def get_allsybl():
+    response_headers = {"ngrok-skip-browser-warning": "true"}
+    # testID = request.args.get('testID')
+    # print(f"Heroku sent me this variable: {testID}")
+    # if testID == "":
+    #     return [{'result': 'Enter a valid testID'}]
+    # print(all_df.keys())
+    # site_activity = search_site_activity(primary_key)
+    # site_activity = search_personnel(primary_key)
+    site_activity = search_all_sybl()
     print(site_activity)
     return site_activity

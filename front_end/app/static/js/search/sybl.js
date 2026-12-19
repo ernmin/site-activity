@@ -1,12 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
     const id = new URLSearchParams(window.location.search).get('id');
     if (!id) {
-        console.log('No ISF searched for')
+        console.log('No System Baseline searched for')
         return;
     }
 
     submitID(id);
-    document.querySelector('#isf').value = id
+    document.querySelector('#sybl').value = id
 });
 
 document.querySelector('#syblForm').addEventListener('submit', (event) => {
@@ -23,7 +23,7 @@ async function get_activity(action) {
     }
     else if (action == 'all'){
         // const testID = document.querySelector('#testID').value;
-        await isfOverview();
+        await syblOverview();
         // document.getElementById('displayResult').textContent = 'All test cases'
     }
     // hyper_link();
@@ -44,8 +44,8 @@ function submitID(sybl) {
     .then(data => {
         console.log(data)
         document.getElementById('displayResult').innerHTML = data.result;
-        // changeDates();
-        // idToLink();
+        changeDates();
+        idToLink();
     })
     .catch(error => {
         console.error('Error:', error);
@@ -71,20 +71,20 @@ function changeDates() {
         }
     } else {
       console.warn(`Header "${targetHeader}" not found.`);
-      document.getElementById('displayResult').innerHTML = 'No Site Activities or Invalid ISF'
+      document.getElementById('displayResult').innerHTML = 'No Site Activities or Invalid System Baseline'
 
     }
 }
 
 
-function isfOverview() {
+function syblOverview() {
     // const siteID = document.querySelector('#siteID').value;
     // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
-    return fetch('/searchallisf', {
+    return fetch('/searchallsybl', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            isf: 'all'
+            sybl: 'all'
         })
     })
     .then(response => response.json())
@@ -92,9 +92,9 @@ function isfOverview() {
         console.log(data)
         
         document.getElementById('displayResult').innerHTML = data.result;
-        isfToLink();
-        changeDates();
-        idToLink();
+        // isfToLink();
+        // changeDates();
+        // idToLink();
         // noMedia();
         // linkTag();
 
@@ -144,7 +144,7 @@ function linkTag() {
 
 
 function idToLink(){
-    const fourthColumnCells = document.querySelectorAll('table tbody tr td:nth-child(4)');
+    const fourthColumnCells = document.querySelectorAll('table tbody tr td:nth-child(2)');
     fourthColumnCells.forEach(cell => {
         const text = cell.textContent.trim();
         // Wrap the existing text inside an anchor tag
