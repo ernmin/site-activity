@@ -20,6 +20,10 @@ def test():
 def isf():
     return render_template('search/isf.html')
 
+@search_bp.route('/sybl')
+def sybl():
+    return render_template('search/sybl.html')
+
 @search_bp.route('/searchdate', methods=['POST'])
 def searchdate():
     site_data = request.get_json()
