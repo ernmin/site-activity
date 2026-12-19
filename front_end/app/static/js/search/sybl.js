@@ -92,14 +92,11 @@ function syblOverview() {
         console.log(data)
         
         document.getElementById('displayResult').innerHTML = data.result;
-        // isfToLink();
+        syblToLink();
         // changeDates();
         // idToLink();
         // noMedia();
         // linkTag();
-
-        // Should be a table of links
-        // document.getElementById('displayResult').textContent = data.test;
         
     })
     .catch(error => {
@@ -140,11 +137,9 @@ function linkTag() {
 }
 
 
-/*learn error handling here*/
-
 
 function idToLink(){
-    const fourthColumnCells = document.querySelectorAll('table tbody tr td:nth-child(2)');
+    const fourthColumnCells = document.querySelectorAll('table tbody tr td:nth-child(4)');
     fourthColumnCells.forEach(cell => {
         const text = cell.textContent.trim();
         // Wrap the existing text inside an anchor tag
@@ -157,13 +152,13 @@ function idToLink(){
     });
 }
 
-function isfToLink(){
+function syblToLink(){
     const firstColumnCells = document.querySelectorAll('table tbody tr td:first-child');
     firstColumnCells.forEach(cell => {
         const text = cell.textContent.trim();
         // Wrap the existing text inside an anchor tag
         const link = document.createElement('a');
-        link.href = `/isf?id=${encodeURIComponent(text)}`;
+        link.href = `/sybl?id=${encodeURIComponent(text)}`;
         link.style.color = 'inherit';
         link.textContent = text;
 
