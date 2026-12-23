@@ -46,6 +46,7 @@ function submitID(sybl) {
         document.getElementById('displayResult').innerHTML = data.result;
         changeDates();
         idToLink();
+        testToLink();
     })
     .catch(error => {
         console.error('Error:', error);
@@ -165,4 +166,19 @@ function syblToLink(){
         cell.replaceChildren(link);
     });
 }
+
+function testToLink(){
+    const firstColumnCells = document.querySelectorAll('table tbody tr td:nth-child(2)');
+    firstColumnCells.forEach(cell => {
+        const text = cell.textContent.trim();
+        // Wrap the existing text inside an anchor tag
+        const link = document.createElement('a');
+        link.href = `/test?id=${encodeURIComponent(text)}`;
+        link.style.color = 'inherit';
+        link.textContent = text;
+
+        cell.replaceChildren(link);
+    });
+}
+
 

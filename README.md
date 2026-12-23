@@ -28,3 +28,5 @@ Set these variables on the frontend Railway service:
 - `SESSION_COOKIE_SECURE=true`: require HTTPS for the session cookie.
 
 Set `API_KEY` on the backend service to the same value as the frontend's `BACKEND_API_KEY`. Do not put either key in frontend JavaScript or commit them to the repository. The frontend keeps the user signed in for up to eight hours; the shared access key is not stored in the browser after sign-in.
+
+10. Run the server using waitress-serve --listen=(IP:Port) run:app
