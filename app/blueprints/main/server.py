@@ -13,7 +13,7 @@ from app.blueprints.search_modules.media import search_media
 from app.blueprints.search_modules.test import search_test
 from app.blueprints.search_modules.all_test import search_all_test
 from app.blueprints.search_modules.isf import search_isf
-from app.blueprints.search_modules.all_isf import search_all_isf
+from app.blueprints.search_modules.all_isf import search_all_isf, search_overview_isf
 from app.blueprints.search_modules.sybl import search_sybl
 from app.blueprints.search_modules.all_sybl import search_all_sybl
 
@@ -65,15 +65,6 @@ def get_entries():
     print('filtered', filtered_dates)
     return filtered_dates
 
-    # if received_var == 'ALLzxc':
-    #     json_rows = return_all_entries()
-    #     print(json_rows)
-    #     return json_rows
-    # else:
-    #     json_filtered_rows = return_entries(received_var)
-    #     print(type(json_filtered_rows))
-    #     print(json_filtered_rows)
-    #     return json_filtered_rows
 
 @main_bp.route('/searchkey', methods=['GET'])
 # @limiter.limit("1 per second")
@@ -125,13 +116,6 @@ def get_test():
 # @limiter.limit("1 per second")
 def get_alltest():
     response_headers = {"ngrok-skip-browser-warning": "true"}
-    # testID = request.args.get('testID')
-    # print(f"Heroku sent me this variable: {testID}")
-    # if testID == "":
-    #     return [{'result': 'Enter a valid testID'}]
-    # print(all_df.keys())
-    # site_activity = search_site_activity(primary_key)
-    # site_activity = search_personnel(primary_key)
     site_activity = search_all_test()
     print(site_activity)
     return site_activity
@@ -158,14 +142,15 @@ def get_isf():
 # @limiter.limit("1 per second")
 def get_allisf():
     response_headers = {"ngrok-skip-browser-warning": "true"}
-    # testID = request.args.get('testID')
-    # print(f"Heroku sent me this variable: {testID}")
-    # if testID == "":
-    #     return [{'result': 'Enter a valid testID'}]
-    # print(all_df.keys())
-    # site_activity = search_site_activity(primary_key)
-    # site_activity = search_personnel(primary_key)
     site_activity = search_all_isf()
+    print(site_activity)
+    return site_activity
+
+@main_bp.route('/searchoverviewisf', methods=['GET'])
+# @limiter.limit("1 per second")
+def get_overviewisf():
+    response_headers = {"ngrok-skip-browser-warning": "true"}
+    site_activity = search_overview_isf()
     print(site_activity)
     return site_activity
 
@@ -189,13 +174,6 @@ def get_sybl():
 # @limiter.limit("1 per second")
 def get_allsybl():
     response_headers = {"ngrok-skip-browser-warning": "true"}
-    # testID = request.args.get('testID')
-    # print(f"Heroku sent me this variable: {testID}")
-    # if testID == "":
-    #     return [{'result': 'Enter a valid testID'}]
-    # print(all_df.keys())
-    # site_activity = search_site_activity(primary_key)
-    # site_activity = search_personnel(primary_key)
     site_activity = search_all_sybl()
     print(site_activity)
     return site_activity

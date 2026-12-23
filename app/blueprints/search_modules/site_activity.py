@@ -21,7 +21,7 @@ def search_raw(PK):
     Test_Cases_Pending AS Pending,
     ISF_Opened,
     ISF_Closed,
-    ISF_Failed
+    ISF_Pending
     FROM raw
     WHERE 1=1
     AND PK = $PK
