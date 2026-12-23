@@ -29,6 +29,36 @@ async function get_activity(action) {
     // hyper_link();
 }
 
+function isfOverview() {
+    // const siteID = document.querySelector('#siteID').value;
+    // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
+    return fetch('/searchallisf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            isf: 'all'
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data)
+        
+        document.getElementById('displayResult').innerHTML = data.result;
+        isfToLink();
+        changeDates();
+        idToLink();
+        syblToLink()
+        // noMedia();
+        // linkTag();
+
+        // Should be a table of links
+        // document.getElementById('displayResult').textContent = data.test;
+        
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
 
 function submitID(isf) {
     // const siteID = document.querySelector('#siteID').value;
@@ -46,6 +76,7 @@ function submitID(isf) {
         document.getElementById('displayResult').innerHTML = data.result;
         changeDates();
         idToLink();
+        syblToLink()
     })
     .catch(error => {
         console.error('Error:', error);
@@ -76,36 +107,6 @@ function changeDates() {
     }
 }
 
-
-function isfOverview() {
-    // const siteID = document.querySelector('#siteID').value;
-    // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
-    return fetch('/searchallisf', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            isf: 'all'
-        })
-    })
-    .then(response => response.json())
-    .then(data => {
-        console.log(data)
-        
-        document.getElementById('displayResult').innerHTML = data.result;
-        isfToLink();
-        changeDates();
-        idToLink();
-        // noMedia();
-        // linkTag();
-
-        // Should be a table of links
-        // document.getElementById('displayResult').textContent = data.test;
-        
-    })
-    .catch(error => {
-        console.error('Error:', error);
-    });
-}
 
 function linkTag() {
     const rows = document.querySelectorAll('table tbody tr')
@@ -164,6 +165,20 @@ function isfToLink(){
         // Wrap the existing text inside an anchor tag
         const link = document.createElement('a');
         link.href = `/isf?id=${encodeURIComponent(text)}`;
+        link.style.color = 'inherit';
+        link.textContent = text;
+
+        cell.replaceChildren(link);
+    });
+}
+
+function syblToLink(){
+    const firstColumnCells = document.querySelectorAll('table tbody tr td:nth-child(3)');
+    firstColumnCells.forEach(cell => {
+        const text = cell.textContent.trim();
+        // Wrap the existing text inside an anchor tag
+        const link = document.createElement('a');
+        link.href = `/sybl?id=${encodeURIComponent(text)}`;
         link.style.color = 'inherit';
         link.textContent = text;
 
