@@ -26,6 +26,10 @@
   justify-content: center;
 }
 
+
+#displayResult table tr > :first-child {
+  width: 15%;
+}
 /* #displayResult table tr > :first-child {
   width: 5%;
 }
@@ -48,6 +52,20 @@ table {
   overflow: hidden; /* Clips contents to the border radius */
   border: 1px solid #ffffff; /* Optional: border around the table */
   border-radius: 12px;
+}
+
+@media screen and (max-width: 768px) {
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: sans-serif;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle depth */
+  overflow: hidden; /* Clips contents to the border radius */
+  border: 1px solid #ffffff; /* Optional: border around the table */
+  border-radius: 12px;
+}
+
 }
 
 

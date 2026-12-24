@@ -71,8 +71,8 @@ function submitIDisf(sybl) {
 
         document.getElementById('displayResult').insertAdjacentHTML("beforeend", data.result);
         changeDates();
-        // idToLink();
-        // testToLink();
+        idToLink();
+        testToLink();
     })
     .catch(error => {
         console.error('Error:', error);
@@ -144,38 +144,6 @@ function syblOverview() {
     });
 }
 
-function linkTag() {
-    const rows = document.querySelectorAll('table tbody tr')
-
-    rows.forEach(row => {
-    // Select the second cell (index 1, as JavaScript is 0-indexed)
-    const secondCell = row.cells[1];
-    secondCell.classList.add('second-cell')
-    
-        if (secondCell) {
-            // Get the plain text URL from the cell
-            const url = secondCell.textContent.trim();
-            
-            new_url = change_link(url);
-            // new_url = 'testing';
-            secondCell.innerHTML  = `<a href="${url}" target="_blank">${url}</a>`;
-            
-            // if (new_url != url) {
-            //     // Rewrite innerHTML as a hyperlink
-            //     secondCell.innerHTML = `<img src="${new_url}">`;
-            // }
-            // else {
-            //     secondCell.innerHTML  = `<a href="${url}" target="_blank">${url}</a>`;
-            // }
-        }
-        // const links = document.querySelectorAll('a');
-
-        // links.forEach((a_tag, index) => {
-        //     a_tag.textContent = `Photo ${index + 1}`;
-        // });
-    });
-}
-
 
 
 function idToLink(){
@@ -207,16 +175,23 @@ function syblToLink(){
 }
 
 function testToLink(){
-    const firstColumnCells = document.querySelectorAll('table tbody tr td:nth-child(2)');
-    firstColumnCells.forEach(cell => {
-        const text = cell.textContent.trim();
-        // Wrap the existing text inside an anchor tag
-        const link = document.createElement('a');
-        link.href = `/test?id=${encodeURIComponent(text)}`;
-        link.style.color = 'inherit';
-        link.textContent = text;
+    const tables = document.querySelectorAll('table');
 
-        cell.replaceChildren(link);
+    tables.forEach(table => {
+        const header = table.querySelector('thead tr th:nth-child(2)');
+        const headerText = header ? header.textContent.trim() : '';
+        const route = headerText === 'ISF' ? 'isf' : 'test';
+        const secondColumnCells = table.querySelectorAll('tbody tr td:nth-child(2)');
+
+        secondColumnCells.forEach(cell => {
+            const text = cell.textContent.trim();
+            const link = document.createElement('a');
+            link.href = `/${route}?id=${encodeURIComponent(text)}`;
+            link.style.color = 'inherit';
+            link.textContent = text;
+
+            cell.replaceChildren(link);
+        });
     });
 }
 
