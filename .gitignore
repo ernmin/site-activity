@@ -8,4 +8,4 @@ txt
 config.py
 secrets
 .env
-.bat
+*.bat
