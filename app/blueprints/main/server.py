@@ -13,7 +13,7 @@ from app.blueprints.search_modules.media import search_media
 from app.blueprints.search_modules.test import search_test
 from app.blueprints.search_modules.all_test import search_all_test
 from app.blueprints.search_modules.isf import search_isf
-from app.blueprints.search_modules.all_isf import search_all_isf, search_overview_isf
+from app.blueprints.search_modules.all_isf import search_all_isf
 from app.blueprints.search_modules.sybl import search_sybl
 from app.blueprints.search_modules.all_sybl import search_all_sybl
 
@@ -146,13 +146,13 @@ def get_allisf():
     print(site_activity)
     return site_activity
 
-@main_bp.route('/searchoverviewisf', methods=['GET'])
-# @limiter.limit("1 per second")
-def get_overviewisf():
-    response_headers = {"ngrok-skip-browser-warning": "true"}
-    site_activity = search_overview_isf()
-    print(site_activity)
-    return site_activity
+# @main_bp.route('/searchoverviewisf', methods=['GET'])
+# # @limiter.limit("1 per second")
+# def get_overviewisf():
+#     response_headers = {"ngrok-skip-browser-warning": "true"}
+#     site_activity = search_overview_isf()
+#     print(site_activity)
+#     return site_activity
 
 
 @main_bp.route('/searchsybl', methods=['GET'])

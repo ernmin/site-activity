@@ -27,42 +27,42 @@ async function get_activity(action) {
         // document.getElementById('displayResult').textContent = 'All test cases'
     }
 
-    else if (action == 'overview'){
-        await isfOverview();
-    }
+    // else if (action == 'overview'){
+    //     await isfOverview();
+    // }
     // hyper_link();
 }
 
-function isfOverview() {
-    // const siteID = document.querySelector('#siteID').value;
-    // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
-    return fetch('/searchoverviewisf', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            isf: 'overview'
-        })
-    })
-    .then(response => response.json())
-    .then(data => {
-        console.log(data)
+// function isfOverview() {
+//     // const siteID = document.querySelector('#siteID').value;
+//     // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
+//     return fetch('/searchoverviewisf', {
+//         method: 'POST',
+//         headers: { 'Content-Type': 'application/json' },
+//         body: JSON.stringify({
+//             isf: 'overview'
+//         })
+//     })
+//     .then(response => response.json())
+//     .then(data => {
+//         console.log(data)
         
-        document.getElementById('displayResult').innerHTML = data.result;
-        // isfToLink();
-        // changeDates();
-        // idToLink();
-        // syblToLink()
-        // noMedia();
-        // linkTag();
+//         document.getElementById('displayResult').innerHTML = data.result;
+//         // isfToLink();
+//         // changeDates();
+//         // idToLink();
+//         // syblToLink()
+//         // noMedia();
+//         // linkTag();
 
-        // Should be a table of links
-        // document.getElementById('displayResult').textContent = data.test;
+//         // Should be a table of links
+//         // document.getElementById('displayResult').textContent = data.test;
         
-    })
-    .catch(error => {
-        console.error('Error:', error);
-    });
-}
+//     })
+//     .catch(error => {
+//         console.error('Error:', error);
+//     });
+// }
 
 function isfAll() {
     // const siteID = document.querySelector('#siteID').value;
