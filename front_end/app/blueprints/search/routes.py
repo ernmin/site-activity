@@ -102,6 +102,15 @@ def searchsybl():
     # return {'test': 'testing'}
     return table
 
+@search_bp.route('/searchsyblisf', methods=['POST'])
+def searchsyblisf():
+    site_data = request.get_json()
+    # siteID = site_data.get('testID', '')
+    table = get_data(site_data, 'searchsyblisf')
+    # Maybe use get_data since the data returned is a table of links only
+    # return {'test': 'testing'}
+    return table
+
 @search_bp.route('/searchallsybl', methods=['POST'])
 def searchallsybl():
     site_data = request.get_json()

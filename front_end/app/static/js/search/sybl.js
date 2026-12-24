@@ -1,11 +1,12 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     const id = new URLSearchParams(window.location.search).get('id');
     if (!id) {
         console.log('No System Baseline searched for')
         return;
     }
 
-    submitID(id);
+    await submitIDtest(id);
+    await submitIDisf(id);
     document.querySelector('#sybl').value = id
 });
 
@@ -18,7 +19,8 @@ document.querySelector('#syblForm').addEventListener('submit', (event) => {
 async function get_activity(action) {
     if (action == 'search') {
         const sybl = document.querySelector('#sybl').value;
-        await submitID(sybl);
+        await submitIDtest(sybl);
+        await submitIDisf(sybl);
         // document.getElementById('displayResult').textContent = 'Some test cases'
     }
     else if (action == 'all'){
@@ -30,7 +32,7 @@ async function get_activity(action) {
 }
 
 
-function submitID(sybl) {
+function submitIDtest(sybl) {
     // const siteID = document.querySelector('#siteID').value;
     // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
     return fetch('/searchsybl', {
@@ -53,27 +55,64 @@ function submitID(sybl) {
     });
 }
 
+function submitIDisf(sybl) {
+    // const siteID = document.querySelector('#siteID').value;
+    // document.getElementById('displayResult').innerText = dateFrom + ' ' + dateTo;
+    return fetch('/searchsyblisf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            sybl: sybl
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data)
+
+        document.getElementById('displayResult').insertAdjacentHTML("beforeend", data.result);
+        changeDates();
+        // idToLink();
+        // testToLink();
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
+
+
 function changeDates() {
-    const table = document.querySelector('.dataframe');
+    const tables = document.querySelectorAll('.dataframe');
     const targetHeader = "Date";
-    const headers = Array.from(table.rows[0].cells);
+    let targetHeaderFound = false;
 
-    const colIndex = headers.findIndex(
-        (th) => th.textContent.trim() === targetHeader
-    );
-
-    if (colIndex !== -1) {
-        for (let i = 1; i < table.rows.length; i++) {
-            const cell = table.rows[i].cells[colIndex];
-            if (cell) {
-                const dateOnly = cell.textContent.split('T');
-                cell.textContent = dateOnly[0];
-            }
+    tables.forEach((table) => {
+        if (table.rows.length === 0) {
+            return;
         }
-    } else {
-      console.warn(`Header "${targetHeader}" not found.`);
-      document.getElementById('displayResult').innerHTML = 'No Site Activities or Invalid System Baseline'
 
+        const headers = Array.from(table.rows[0].cells);
+        const colIndex = headers.findIndex(
+            (th) => th.textContent.trim() === targetHeader
+        );
+
+        if (colIndex !== -1) {
+            targetHeaderFound = true;
+
+            for (let i = 1; i < table.rows.length; i++) {
+                const cell = table.rows[i].cells[colIndex];
+                if (cell) {
+                    const dateOnly = cell.textContent.split('T');
+                    cell.textContent = dateOnly[0];
+                }
+            }
+        } else {
+            console.warn(`Header "${targetHeader}" not found in a table.`);
+        }
+    });
+
+    if (!targetHeaderFound) {
+        document.getElementById('displayResult').innerHTML =
+            'No Site Activities or Invalid System Baseline';
     }
 }
 

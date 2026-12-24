@@ -22,8 +22,10 @@
   overflow-x: auto;
   text-align: center;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+  gap: 1rem;
 }
 
 #displayResult table tr > :first-child {
