@@ -12,7 +12,7 @@ def search_all_isf():
     JOIN site_activity ON ISF.FK = site_activity.PK
     JOIN system_baseline ON ISF.FK = system_baseline.FK
     WHERE 1=1
-    ORDER BY ISF
+    ORDER BY LENGTH(ISF), ISF
     """
     result_df = duckdb.query(query).to_df().to_dict(orient='records')
     print(result_df)
